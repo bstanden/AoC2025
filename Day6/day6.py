@@ -1,5 +1,5 @@
-# AoC 2024
-# Day1 n
+# AoC 2025
+# Day 6
 #
 # Dr Bob
 
@@ -13,28 +13,30 @@ PUZZLE_2_TEST_RESULT = 3263827
 
 
 def do_puzzle1(input):
-    trimmed=[[x for x in i.split(" ") if x] for i in input]
-    rotated=[list(x) for x in zip(*trimmed[::-1])]
-    return sum([sum([int (i) for i in test[1:]]) if test[0]=="+" else math.prod([int (i) for i in test[1:]]) for test in rotated])
+    trimmed = [[x for x in i.split(" ") if x] for i in input]
+    rotated = [list(x) for x in zip(*trimmed[::-1])]
+    return sum([sum([int(i) for i in test[1:]]) if test[0] == "+" else math.prod([int(i) for i in test[1:]]) for test in
+                rotated])
+
 
 def do_puzzle2(input):
     rotated = list(zip(*input))[::-1]
     rotated = [list(row) for row in rotated]
-    total=0
-    question=[]
+    total = 0
+    question = []
     for number in rotated:
-        number_str=("".join(number[:-1])).replace(" ","")
+        number_str = ("".join(number[:-1])).replace(" ", "")
         if number_str != "":
             question.append(int(number_str))
-            if number[-1]=="*":
-                total+=math.prod(question)
-                question=[]
-            elif number[-1]=="+":
-                total+=sum(question)
-                question=[]
+            if number[-1] == "*":
+                total += math.prod(question)
+                question = []
+            elif number[-1] == "+":
+                total += sum(question)
+                question = []
 
-    return total            
-        
+    return total
+
 
 # slurp file into a list
 def read_file(_filename):
